@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apela Store — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@300;400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar__logo">
+      <span class="logo-bracket">[</span>
+      <span class="logo-text">Apela Store</span>
+      <span class="logo-bracket">]</span>
+    </div>
+    <nav class="sidebar__nav">
+      <a class="nav-item active" href="#dashboard">
+        <svg viewBox="0 0 18 18" fill="none" width="15" height="15">
+          <rect x="2" y="2" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.4"/>
+          <rect x="10" y="2" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.4"/>
+          <rect x="2" y="10" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.4"/>
+          <rect x="10" y="10" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.4"/>
+        </svg>
+        Dashboard
+      </a>
+      <a class="nav-item" href="#products">
+        <svg viewBox="0 0 18 18" fill="none" width="15" height="15">
+          <path d="M3 4h12M3 9h12M3 14h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        Productos
+      </a>
+      <a class="nav-item" href="#developer">
+        <svg viewBox="0 0 18 18" fill="none" width="15" height="15">
+          <circle cx="9" cy="6" r="3" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M3 15c0-3 2.686-5 6-5s6 2 6 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        Developer
+      </a>
+    </nav>
+    <div class="sidebar__status">
+      <span class="dot"></span>Sistema Activo
+    </div>
+  </aside>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar__breadcrumb">
+      <span>//</span> Apela Store <span>/</span> Dashboard
+    </div>
+    <div class="topbar__right">
+      <div class="topbar__clock" id="clock">00:00:00</div>
+      <button class="topbar__support" id="support-btn">
+        <svg viewBox="0 0 18 18" fill="none" width="14" height="14">
+          <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M9 10.5V11M6.5 7.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        Soporte
+      </button>
+      <button class="topbar__logout" id="logout-btn">
+        <svg viewBox="0 0 18 18" fill="none" width="14" height="14">
+          <path d="M7 3H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3M12 12l3-3-3-3M6 9h9"
+                stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Cerrar Sesión
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- STATS -->
+    <section class="section" id="dashboard">
+      <div class="section-header">
+        <div class="section-header__left">
+          <div class="section-tag">// PANEL DE CONTROL</div>
+          <h2 class="section-title">Bienvenido <span>De Vuelta</span></h2>
+        </div>
+        <div class="tag-line">SISTEMA <span>v1.0</span> — ONLINE</div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-card__label">PRODUCTOS ACTIVOS</div>
+          <div class="stat-card__value">10</div>
+          <div class="stat-card__sub">▲ Todos Disponibles</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">PEDIDOS HOY</div>
+          <div class="stat-card__value">24</div>
+          <div class="stat-card__sub">▲ +12% Vs Ayer</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">INGRESOS</div>
+          <div class="stat-card__value">$1.2K</div>
+          <div class="stat-card__sub">▲ Este Mes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">USUARIOS ONLINE</div>
+          <div class="stat-card__value">117</div>
+          <div class="stat-card__sub">▲ Activos Ahora</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section class="section" id="products">
+      <div class="section-header">
+        <div class="section-header__left">
+          <div class="section-tag">// CATÁLOGO</div>
+          <h2 class="section-title">Nuestros <span>Productos</span></h2>
+        </div>
+      </div>
+
+      <div class="products-grid">
+
+        <!-- TARJETA 1 -->
+        <div class="product-card">
+          <div class="product-card__img">
+            <img src="https://i.pinimg.com/736x/d2/55/4f/d2554f38becb152535c97312ab6c0862.jpg" alt="Producto 1">
+            <span class="product-card__badge">NUEVO</span>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__id">SKU-001</div>
+            <div class="product-card__name">Strick Br</div>
+            <p class="product-card__desc">Producto Gaming De Alta Calidad Para Mejorar Tu Experiencia De Juego</p>
+            <div class="product-card__footer">
+              <button class="btn-adquirir" onclick="openModal('Strick Br','Android',
+                [{label:'1 Semana',price:'$10.00'},{label:'1 Mes',price:'$20.00'},{label:'15 Dias',price:'$14.00'}])">
+                <svg viewBox="0 0 16 16" fill="none" width="13" height="13">
+                  <path d="M2 2h2l2 8h6l2-5H6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="9" cy="13" r="1" fill="currentColor"/>
+                  <circle cx="13" cy="13" r="1" fill="currentColor"/>
+                </svg>
+                Adquirir
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TARJETA 2 -->
+        <div class="product-card">
+          <div class="product-card__img">
+            <img src="https://i.pinimg.com/736x/a1/c4/48/a1c448e7992c9d2e4c6ef0186b105c94.jpg" alt="Producto 2">
+            <span class="product-card__badge">HOT</span>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__id">SKU-002</div>
+            <div class="product-card__name">Death X</div>
+            <p class="product-card__desc">Producto Totalmente Operativo Para Pc 100% Seguro</p>
+            <div class="product-card__footer">
+              <button class="btn-adquirir" onclick="openModal('Death X','Pc',
+                [{label:'1 Semana',price:'$7.00'},{label:'1 Mes',price:'$25.00'},{label:'15 Dias',price:'$13.00'}])">
+                <svg viewBox="0 0 16 16" fill="none" width="13" height="13">
+                  <path d="M2 2h2l2 8h6l2-5H6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="9" cy="13" r="1" fill="currentColor"/>
+                  <circle cx="13" cy="13" r="1" fill="currentColor"/>
+                </svg>
+                Adquirir
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TARJETA 3 -->
+        <div class="product-card">
+          <div class="product-card__img">
+            <img src="https://i.pinimg.com/736x/85/fe/5a/85fe5ae042677a6b4e70ea63aca60e68.jpg" alt="Producto 3">
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__id">SKU-003</div>
+            <div class="product-card__name">Br Mods Pc</div>
+            <p class="product-card__desc">Producto Totalmente Seguro Para Cuenta Principal, Speed, Magnet Y Silent</p>
+            <div class="product-card__footer">
+              <button class="btn-adquirir" onclick="openModal('Br Mods Pc','Pc',
+                [{label:'1 Semana',price:'$5.00'},{label:'1 Mes',price:'$10.00'},{label:'10 Dias',price:'$7.00'}])">
+                <svg viewBox="0 0 16 16" fill="none" width="13" height="13">
+                  <path d="M2 2h2l2 8h6l2-5H6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="9" cy="13" r="1" fill="currentColor"/>
+                  <circle cx="13" cy="13" r="1" fill="currentColor"/>
+                </svg>
+                Adquirir
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TARJETA 4 -->
+        <div class="product-card">
+          <div class="product-card__img">
+            <img src="https://i.pinimg.com/736x/99/61/4a/99614ad14a8f53d8177b415b34615403.jpg" alt="Producto 4">
+            <span class="product-card__badge">SALE</span>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__id">SKU-004</div>
+            <div class="product-card__name">Cuban Mods</div>
+            <p class="product-card__desc">Producto Totalmente Descarado Para Cuenta Secundaria</p>
+            <div class="product-card__footer">
+              <button class="btn-adquirir" onclick="openModal('Cuban Mods','Android',
+                [{label:'1 Semana',price:'$4.25'},{label:'15 Dias',price:'$7.00'},{label:'1 Mes',price:'$9.00'}])">
+                <svg viewBox="0 0 16 16" fill="none" width="13" height="13">
+                  <path d="M2 2h2l2 8h6l2-5H6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="9" cy="13" r="1" fill="currentColor"/>
+                  <circle cx="13" cy="13" r="1" fill="currentColor"/>
+                </svg>
+                Adquirir
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TARJETA 5 -->
+        <div class="product-card">
+          <div class="product-card__img">
+            <img src="https://i.pinimg.com/736x/a4/eb/80/a4eb802b2544522d12302ccdfe8416ed.jpg" alt="Producto 5">
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__id">SKU-005</div>
+            <div class="product-card__name">Hg Cheats</div>
+            <p class="product-card__desc">Producto Totalmente Tranquilo Para Cuenta Principal</p>
+            <div class="product-card__footer">
+              <button class="btn-adquirir" onclick="openModal('Hg Cheats','Android',
+                [{label:'1 Dia',price:'$2.00'},{label:'1 Mes',price:'$12.00'},{label:'10 Dias',price:'$7.00'}])">
+                <svg viewBox="0 0 16 16" fill="none" width="13" height="13">
+                  <path d="M2 2h2l2 8h6l2-5H6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="9" cy="13" r="1" fill="currentColor"/>
+                  <circle cx="13" cy="13" r="1" fill="currentColor"/>
+                </svg>
+                Adquirir
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TARJETA 6 -->
+        <div class="product-card">
+          <div class="product-card__img">
+            <img src="https://i.pinimg.com/736x/3f/b2/eb/3fb2eb3f84904551c8fa3eb7d90ec51f.jpg" alt="Producto 6">
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__id">SKU-006</div>
+            <div class="product-card__name">Drip Client No Root</div>
+            <p class="product-card__desc">Un Producto Totalmente Descarado Para Cuenta Secundaria.</p>
+            <div class="product-card__footer">
+              <button class="btn-adquirir" onclick="openModal('Drip Client No Root','Android',
+                [{label:'1 Semana',price:'$10.00'},{label:'1 Mes',price:'$20.00'},{label:'15 Dias',price:'$14.00'}])">
+                <svg viewBox="0 0 16 16" fill="none" width="13" height="13">
+                  <path d="M2 2h2l2 8h6l2-5H6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="9" cy="13" r="1" fill="currentColor"/>
+                  <circle cx="13" cy="13" r="1" fill="currentColor"/>
+                </svg>
+                Adquirir
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TARJETA 7 -->
+        <div class="product-card">
+          <div class="product-card__img">
+            <img src="https://i.pinimg.com/736x/23/0d/6c/230d6c71befbcc9f274112e2b1ec3c11.jpg" alt="Producto 7">
+            <span class="product-card__badge">NUEVO</span>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__id">SKU-007</div>
+            <div class="product-card__name">Cuban Rage</div>
+            <p class="product-card__desc">Producto De Pc Con Total Descarades Para Acarrear</p>
+            <div class="product-card__footer">
+              <button class="btn-adquirir" onclick="openModal('Cuban Rage','Pc',
+                [{label:'1 Semana',price:'$6.00'},{label:'1 Mes',price:'$15.00'},{label:'15 Dias',price:'$10.00'}])">
+                <svg viewBox="0 0 16 16" fill="none" width="13" height="13">
+                  <path d="M2 2h2l2 8h6l2-5H6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="9" cy="13" r="1" fill="currentColor"/>
+                  <circle cx="13" cy="13" r="1" fill="currentColor"/>
+                </svg>
+                Adquirir
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TARJETA 8 -->
+        <div class="product-card">
+          <div class="product-card__img">
+            <img src="https://i.pinimg.com/736x/b6/24/f1/b624f111e8976cc85deeb1146290c3ec.jpg" alt="Producto 8">
+            <span class="product-card__badge">HOT</span>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__id">SKU-008</div>
+            <div class="product-card__name">Flourite iPhone</div>
+            <p class="product-card__desc">Producto Aimbot + Silent De iOS Para Cuenta Principal</p>
+            <div class="product-card__footer">
+              <button class="btn-adquirir" onclick="openModal('Flourite','iOS',
+                [{label:'1 Semana Con Certificado',price:'$20.00'},{label:'1 Mes Con Certificado',price:'$45.00'},{label:'1 Dia Con Certificado',price:'$13.00'}])">
+                <svg viewBox="0 0 16 16" fill="none" width="13" height="13">
+                  <path d="M2 2h2l2 8h6l2-5H6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="9" cy="13" r="1" fill="currentColor"/>
+                  <circle cx="13" cy="13" r="1" fill="currentColor"/>
+                </svg>
+                Adquirir
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TARJETA 9 -->
+        <div class="product-card">
+          <div class="product-card__img">
+            <img src="https://i.pinimg.com/736x/0f/ca/b0/0fcab066d54463f7b090cee9a6ed7290.jpg" alt="Producto 9">
+            <span class="product-card__badge">SALE</span>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__id">SKU-009</div>
+            <div class="product-card__name">Br Mods Root</div>
+            <p class="product-card__desc">Producto Silent De Android Root Para Cuenta Segundaria</p>
+            <div class="product-card__footer">
+              <button class="btn-adquirir" onclick="openModal('Br Mods Root','Android',
+                [{label:'1 Semana',price:'$8.00'},{label:'1 Mes',price:'$15.00'},{label:'15 Dias',price:'$12.00'}])">
+                <svg viewBox="0 0 16 16" fill="none" width="13" height="13">
+                  <path d="M2 2h2l2 8h6l2-5H6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="9" cy="13" r="1" fill="currentColor"/>
+                  <circle cx="13" cy="13" r="1" fill="currentColor"/>
+                </svg>
+                Adquirir
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TARJETA 10 -->
+        <div class="product-card">
+          <div class="product-card__img">
+            <img src="https://i.pinimg.com/736x/17/10/a0/1710a08dd051a7dd21f1caad9680f259.jpg" alt="Producto 10">
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__id">SKU-010</div>
+            <div class="product-card__name">Pato Team</div>
+            <p class="product-card__desc">Producto Totalmente Seguro Sin Tanto Descaro Para Cuenta Segundaria</p>
+            <div class="product-card__footer">
+              <button class="btn-adquirir" onclick="openModal('Pato Team','Android',
+                [{label:'1 Dia',price:'$5.00'},{label:'1 Mes',price:'$15.00'},{label:'1 Semana',price:'$8.00'}])">
+                <svg viewBox="0 0 16 16" fill="none" width="13" height="13">
+                  <path d="M2 2h2l2 8h6l2-5H6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="9" cy="13" r="1" fill="currentColor"/>
+                  <circle cx="13" cy="13" r="1" fill="currentColor"/>
+                </svg>
+                Adquirir
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- DEVELOPER -->
+    <section class="section dev-section" id="developer">
+      <div class="section-header">
+        <div class="section-header__left">
+          <div class="section-tag">// ACERCA DEL CREADOR</div>
+          <h2 class="section-title">Dev<span>eloper</span></h2>
+        </div>
+      </div>
+      <div class="dev-card">
+        <span class="corner corner--tl"></span>
+        <span class="corner corner--tr"></span>
+        <span class="corner corner--bl"></span>
+        <span class="corner corner--br"></span>
+        <div class="dev-avatar" id="dev-avatar">
+          <img src="https://i.pinimg.com/originals/33/4e/ba/334eba587e75f97ff0ebcdefc484496c.gif" alt="Dev">
+        </div>
+        <div class="dev-info">
+          <div class="dev-role">// DEVELOPER & FOUNDER</div>
+          <div class="dev-name">Dltar7</div>
+          <p class="dev-bio">
+            Creador Y Desarrollador De Apela Store. Apasionado Por El Diseño,
+            La Tecnología Y Construir Experiencias Digitales Únicas.
+          </p>
+          <div class="dev-links">
+            <a class="dev-link dev-link--discord" href="https://discord.gg/gRMjJJ7FFX" target="_blank" rel="noopener">
+              <svg viewBox="0 0 20 20" fill="none" width="15" height="15">
+                <path d="M16.5 4.5A14.9 14.9 0 0 0 13 3.5a.06.06 0 0 0-.06.03 10.3 10.3 0 0 0-.46.94 13.8 13.8 0 0 0-4.96 0 9.4 9.4 0 0 0-.47-.94.06.06 0 0 0-.06-.03A14.9 14.9 0 0 0 3.5 4.5a.06.06 0 0 0-.03.02C1.8 7.34 1.3 10.1 1.56 12.84c0 .01.01.02.02.03A15 15 0 0 0 6.1 15a.06.06 0 0 0 .07-.03c.37-.5.7-1.04.98-1.6a.06.06 0 0 0-.03-.08 9.9 9.9 0 0 1-1.41-.67.06.06 0 0 1-.01-.1l.28-.22a.06.06 0 0 1 .06-.01c2.96 1.35 6.16 1.35 9.08 0a.06.06 0 0 1 .06.01l.28.22a.06.06 0 0 1-.01.1 9.3 9.3 0 0 1-1.41.67.06.06 0 0 0-.03.08c.29.56.62 1.1.98 1.6a.06.06 0 0 0 .07.03A14.95 14.95 0 0 0 18.42 12.87c.01-.01.02-.02.02-.03.3-3.17-.5-5.91-2-8.32a.05.05 0 0 0-.03-.02zM7.18 11.26c-.73 0-1.33-.67-1.33-1.5s.59-1.5 1.33-1.5c.75 0 1.34.68 1.33 1.5 0 .83-.59 1.5-1.33 1.5zm4.64 0c-.73 0-1.33-.67-1.33-1.5s.59-1.5 1.33-1.5c.75 0 1.34.68 1.33 1.5 0 .83-.58 1.5-1.33 1.5z" fill="currentColor"/>
+              </svg>
+              Discord: Click Aqui!
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LOGOUT OVERLAY -->
+  <div class="logout-overlay" id="logout-overlay">
+    <div class="logout-box">
+      <span class="corner corner--tl"></span>
+      <span class="corner corner--tr"></span>
+      <span class="corner corner--bl"></span>
+      <span class="corner corner--br"></span>
+      <h2>Cerrar Sesión</h2>
+      <p>// ¿Confirmas Que Deseas Salir Del Sistema?</p>
+      <div class="logout-btns">
+        <button class="btn-logout-confirm" id="logout-confirm">Sí, Salir</button>
+        <button class="btn-logout-cancel" id="logout-cancel">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       MODAL ADQUIRIR — NUEVO SISTEMA DE PAGOS
+  ════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-box" id="modal-box">
+      <span class="corner corner--tl"></span>
+      <span class="corner corner--tr"></span>
+      <span class="corner corner--bl"></span>
+      <span class="corner corner--br"></span>
+
+      <button class="modal-close" id="modal-close">
+        <svg viewBox="0 0 14 14" fill="none" width="12" height="12">
+          <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="modal-tag">// ADQUIRIR PRODUCTO</div>
+      <div class="modal-title" id="modal-product-name">—</div>
+      <div class="modal-sku" id="modal-product-sku">—</div>
+
+      <!-- PASO 1: PAÍS -->
+      <div class="modal-section-label">PASO 1 — SELECCIONA TU PAÍS</div>
+
+      <!-- BUSCADOR DE PAÍS -->
+      <div class="country-search-wrap">
+        <svg class="country-search-icon" viewBox="0 0 16 16" fill="none" width="13" height="13">
+          <circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M11 11l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <input
+          type="text"
+          id="country-search"
+          class="country-search-input"
+          placeholder="Buscar país..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="modal-country-options" id="country-list">
+        <div class="country-option" data-country="Estados Unidos">🇺🇸 Estados Unidos</div>
+        <div class="country-option" data-country="Bolivia">🇧🇴 Bolivia</div>
+        <div class="country-option" data-country="México">🇲🇽 México</div>
+        <div class="country-option" data-country="Colombia">🇨🇴 Colombia</div>
+        <div class="country-option" data-country="Argentina">🇦🇷 Argentina</div>
+        <div class="country-option" data-country="Perú">🇵🇪 Perú</div>
+        <div class="country-option" data-country="Ecuador">🇪🇨 Ecuador</div>
+        <div class="country-option" data-country="Nicaragua">🇳🇮 Nicaragua</div>
+        <div class="country-option" data-country="Chile">🇨🇱 Chile</div>
+        <div class="country-option" data-country="Paraguay">🇵🇾 Paraguay</div>
+        <div class="country-option" data-country="Costa Rica">🇨🇷 Costa Rica</div>
+        <div class="country-option" data-country="España">🇪🇸 España</div>
+        <div class="country-option" data-country="Panamá">🇵🇦 Panamá</div>
+        <div class="country-option" data-country="República Dominicana">🇩🇴 República Dominicana</div>
+        <div class="country-option" data-country="Venezuela">🇻🇪 Venezuela</div>
+        <div class="country-option" data-country="Guatemala">🇬🇹 Guatemala</div>
+      </div>
+
+      <!-- PASO 2: TIEMPO -->
+      <div id="step-time" class="modal-step" style="display:none;">
+        <div class="modal-section-label" style="margin-top:20px;">PASO 2 — SELECCIONA EL TIEMPO</div>
+        <div class="modal-time-options" id="modal-time-options"></div>
+      </div>
+
+      <!-- MÉTODO DE PAGO -->
+      <div id="step-payment" class="modal-step" style="display:none;">
+        <div class="modal-section-label" style="margin-top:20px;">MÉTODO DE PAGO</div>
+        <div class="modal-payment-info" id="modal-payment-info"></div>
+
+        <!-- RESUMEN -->
+        <div class="modal-summary" id="modal-summary">
+          <div class="summary-row"><span>Producto:</span><span id="sum-product">—</span></div>
+          <div class="summary-row"><span>País:</span><span id="sum-country">—</span></div>
+          <div class="summary-row"><span>Tiempo:</span><span id="sum-time">—</span></div>
+          <div class="summary-row"><span>Precio:</span><span id="sum-price" class="sum-price-val">—</span></div>
+          <div class="summary-row"><span>Método:</span><span id="sum-pay">—</span></div>
+        </div>
+
+        <!-- ACCIONES -->
+        <div class="modal-action-btns">
+          <button class="btn-upload-voucher" id="btn-upload-voucher">
+            <svg viewBox="0 0 16 16" fill="none" width="14" height="14">
+              <path d="M8 2v8M5 5l3-3 3 3M3 13h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Subir Comprobante
+          </button>
+          <button class="btn-cancel-pay" id="btn-cancel-pay">
+            <svg viewBox="0 0 14 14" fill="none" width="12" height="12">
+              <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            Cancelar Pago
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CONFETTI + SUCCESS OVERLAY -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="success-overlay" id="success-overlay">
+    <div class="success-box" id="success-box">
+      <span class="corner corner--tl"></span>
+      <span class="corner corner--tr"></span>
+      <span class="corner corner--bl"></span>
+      <span class="corner corner--br"></span>
+      <div class="success-icon">
+        <svg viewBox="0 0 48 48" fill="none" width="48" height="48">
+          <circle cx="24" cy="24" r="22" stroke="#00f0ff" stroke-width="2"/>
+          <path d="M14 24l7 7 13-14" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="success-title">¡Redirigiendo!</div>
+      <div class="success-sub">Abriendo WhatsApp Con Tu Comprobante...</div>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
